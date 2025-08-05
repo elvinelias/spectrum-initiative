@@ -1,30 +1,27 @@
 import React, { useEffect, useRef } from 'react'
-import logo from './assets/spectrumlogotransparent.png'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faInstagram, faFacebookF, faYoutube } from '@fortawesome/free-brands-svg-icons'
 import { Routes, Route } from 'react-router-dom'
-import Home from './Home'
-import Login from './Login'
+import Login from './pages/Login'
 import About from './pages/About'
 import Articles from './pages/Articles'
 import Volunteer from './pages/Volunteer'
 import Donate from './pages/Donate'
-import { Link } from 'react-router-dom'
+import Header from './components/Header'
 
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Login />} />
-      <Route path="/home" element={<Home />} />
+      <Route path="/" element={<HomePage />} />
+      <Route path="/login" element={<Login />} />
       <Route path="/about" element={<About />} />
       <Route path="/articles" element={<Articles />} />
       <Route path="/volunteer" element={<Volunteer />} />
       <Route path="/donate" element={<Donate />} />
     </Routes>
-  )
+  );
 }
-function Home() {
+
+function HomePage() {
   const sectionsRef = useRef([])
 
   useEffect(() => {
@@ -54,34 +51,7 @@ function Home() {
   return (
     <div className="text-gray-800 bg-white font-sans">
       {/* Navbar */}
-      <header className="bg-white shadow-md sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <div className="flex items-center space-x-6">
-            <div className="flex items-center space-x-3">
-                <img src={logo} alt="Spectrum Initiative Logo" className="h-12 w-auto" />
-                <span className="text-2xl font-bold text-indigo-600">The Spectrum Initiative</span>
-            </div>
-    {/* Socials */}
-    <div className="flex space-x-3 text-indigo-600">
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-800">
-        <FontAwesomeIcon icon={faInstagram} size="lg" />
-        </a>
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-800">
-        <FontAwesomeIcon icon={faFacebookF} size="lg" />
-        </a>
-        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-800">
-        <FontAwesomeIcon icon={faYoutube} size="lg" />
-        </a>
-    </div>
-    </div>
-        <nav className="space-x-6">
-            <Link to="/about" className="hover:text-indigo-600">About</Link>
-            <Link to="/articles" className="hover:text-indigo-600">Articles</Link>
-            <Link to="/volunteer" className="hover:text-indigo-600">Volunteer</Link>
-            <Link to="/donate" className="hover:text-indigo-600">Donate</Link>
-        </nav>
-        </div>
-      </header>
+      <Header />
 
       {/* Page Content */}
       {/* Your existing homepage content with fade-in sections */}
@@ -196,11 +166,4 @@ function Home() {
     )
   }
 
-  export default function App() {
-    return (
-      <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/home" element={<Home />} />
-      </Routes>
-    )
-  }
+export default App;
